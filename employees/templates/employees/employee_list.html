@@ -1,68 +1,77 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Employee List</title>
-    <style>
-        table {
-            width: 70%;
-            margin: auto;
-            border-collapse: collapse;
-        }
-        th, td {
-            padding: 10px;
-            border: 1px solid #333;
-            text-align: center;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-        h2 {
-            text-align: center;
-        }
-    </style>
+    <title>Employee Management System</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+          rel="stylesheet">
+
 </head>
-<body>
+<body class="bg-light">
 
-<h2>Employee Management System</h2>
-<form method="get" style="text-align:center; margin-bottom:20px;">
-    <input type="text" name="search" placeholder="Search by name">
+<div class="container mt-5">
 
-    <select name="department">
-        <option value="">All Departments</option>
-        {% for dept in departments %}
-            <option value="{{ dept.id }}">
-                {{ dept.name }}
-            </option>
-        {% endfor %}
-    </select>
+    <h2 class="text-center mb-4">Employee Management System</h2>
 
-    <button type="submit">Search</button>
-</form>
+    <!-- Search & Filter -->
+    <form method="get" class="row g-3 mb-4 justify-content-center">
+        <div class="col-md-4">
+            <input type="text" name="search" class="form-control"
+                   placeholder="Search by employee name">
+        </div>
 
+        <div class="col-md-3">
+            <select name="department" class="form-select">
+                <option value="">All Departments</option>
+                {% for dept in departments %}
+                    <option value="{{ dept.id }}">
+                        {{ dept.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
 
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Salary</th>
-        <th>Department</th>
-        <th>Joining Date</th>
-    </tr>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+    </form>
 
-    {% for emp in employees %}
-    <tr>
-        <td>{{ emp.name }}</td>
-        <td>{{ emp.email }}</td>
-        <td>{{ emp.salary }}</td>
-        <td>{{ emp.department.name }}</td>
-        <td>{{ emp.joining_date }}</td>
-    </tr>
-    {% empty %}
-    <tr>
-        <td colspan="5">No Employees Found</td>
-    </tr>
-    {% endfor %}
-</table>
+    <!-- Employee Table -->
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-bordered table-hover text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Salary</th>
+                        <th>Department</th>
+                        <th>Joining Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in employees %}
+                    <tr>
+                        <td>{{ emp.name }}</td>
+                        <td>{{ emp.email }}</td>
+                        <td>{{ emp.salary }}</td>
+                        <td>{{ emp.department.name }}</td>
+                        <td>{{ emp.joining_date }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No Employees Found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
 
 </body>
 </html>
