@@ -19,3 +19,20 @@ def employee_list(request):
         'departments': departments,
     }
     return render(request, 'employees/employee_list.html', context)
+
+
+
+
+from .forms import EmployeeForm
+from django.shortcuts import redirect
+
+def add_employee(request):
+    if request.method == 'POST':
+        form = EmployeeForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('employee_list')
+    else:
+        form = EmployeeForm()
+
+    return render(request, 'employees/add_employee.html', {'form': form})
